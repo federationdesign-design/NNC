@@ -31,7 +31,7 @@
 
 .heroImg {
   object-fit: cover;
-  object-position: 70% center;
+  object-position: right center;
 }
 
 .heroContent {
