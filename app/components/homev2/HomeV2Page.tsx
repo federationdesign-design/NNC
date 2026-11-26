@@ -19,11 +19,11 @@ const PARTNER_LOGOS = [
 ];
 
 const APPROACH = [
-  { icon: "/homev2/icon-matching.svg", label: "Careful matching" },
-  { icon: "/homev2/icon-welcome.svg", label: "A thoughtful welcome" },
-  { icon: "/homev2/icon-trust.svg", label: "Building trust" },
-  { icon: "/homev2/icon-progress.svg", label: "Supporting progress" },
-  { icon: "/homev2/icon-transitions.svg", label: "Planned transitions" },
+  { icon: "/homev2/icon-matching.svg", label: "Careful matching", text: "Considering each child’s needs and wishes, the support we can provide and the children already living in the home." },
+  { icon: "/homev2/icon-welcome.svg", label: "A thoughtful welcome", text: "Preparing for arrival, getting to know each other and helping children become familiar with their home and routines." },
+  { icon: "/homev2/icon-trust.svg", label: "Building trust", text: "Providing dependable relationships, clear boundaries and support through difficult moments." },
+  { icon: "/homev2/icon-progress.svg", label: "Supporting progress", text: "Agreeing individual goals, supporting learning and interests, and reviewing care as needs change." },
+  { icon: "/homev2/icon-transitions.svg", label: "Planned transitions", text: "Preparing for next steps, whether returning to family, moving to foster care, changing school or developing greater independence. Each transition is planned around the child and their care plan." },
 ];
 
 const TEAM = [
@@ -180,6 +180,7 @@ export default function HomeV2Page() {
                 <Image src={a.icon} alt="" fill sizes="140px" />
               </div>
               <span className={styles.approachLabel}>{a.label}</span>
+              <p className={styles.approachText}>{a.text}</p>
             </li>
           ))}
         </ul>

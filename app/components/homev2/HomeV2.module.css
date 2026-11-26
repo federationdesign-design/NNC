@@ -173,9 +173,20 @@
 .approachLabel {
   font-family: var(--font-jakarta);
   font-size: clamp(0.95rem, 1.3vw, 1.15rem);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-ink);
 }
+
+.approachText {
+  font-family: var(--font-jakarta);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--body-text);
+  margin: -4px 0 0;
+  max-width: 240px;
+}
+
+.approachItem { align-self: start; }
 
 /* ── PANELS (Ofsted + model) ── */
 .panelWrap {
