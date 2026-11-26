@@ -14,7 +14,7 @@ const PARTNER_LOGOS = [
   { src: "/kent-council.png", alt: "Kent County Council", w: 130, h: 60 },
   { src: "/Lewisham-Council-logo-black.png.webp", alt: "London Borough of Lewisham", w: 70, h: 60 },
   { src: "/homev2/ofsted-blue.jpg", alt: "Ofsted", w: 140, h: 60 },
-  { src: "/dc_badge1.png", alt: "Disability Confident Committed", w: 160, h: 60 },
+  { src: "/homev2/disability-confident.jpg", alt: "Disability Confident Committed", w: 160, h: 60 },
   { src: "/LW_Employer.png", alt: "Living Wage Employer", w: 90, h: 60 },
 ];
 

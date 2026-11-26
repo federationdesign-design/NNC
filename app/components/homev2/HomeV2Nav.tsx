@@ -42,10 +42,10 @@ export default function HomeV2Nav({ onReferral, onOfsted }: Props) {
       <div className={styles.inner}>
         <Link href="/" className={styles.logo} aria-label="Nurturing Nests home">
           <Image
-            src="/homev2/header-stacked-logo.jpg"
+            src="/homev2/nn-logo-long.svg"
             alt="Nurturing Nests"
-            width={251}
-            height={79}
+            width={1058}
+            height={299}
             priority
             style={{ width: "auto", height: "100%" }}
           />
