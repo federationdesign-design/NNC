@@ -16,6 +16,8 @@ const PARTNER_LOGOS = [
   { src: "/homev2/ofsted-blue.jpg", alt: "Ofsted", w: 140, h: 60 },
   { src: "/homev2/disability-confident.jpg", alt: "Disability Confident Committed", w: 160, h: 60 },
   { src: "/LW_Employer.png", alt: "Living Wage Employer", w: 90, h: 60 },
+  { src: "/homev2/medway-council.png", alt: "Medway Council", w: 118, h: 60 },
+  { src: "/homev2/ico.png", alt: "Information Commissioner's Office", w: 105, h: 60 },
 ];
 
 const APPROACH = [
@@ -49,7 +51,7 @@ const HOMES = [
     icon: "/homes/ivy-icon.png",
     summary:
       "A two-place children's home in a village near Ashford, Kent, supporting children with emotional and social needs. Individual care, dependable relationships and predictable routines help children feel safe, build confidence, with space to enjoy shared activities, develop interests and feel part of everyday home life.",
-    pills: ["East Kent", "2 beds", "Ages 8–12"],
+    pills: ["East Kent", "Home for 2 children", "Ages 8–12"],
     report: "/ofsted/ivy-inspection-report.pdf",
   },
   {
@@ -59,7 +61,7 @@ const HOMES = [
     icon: "/homes/holly-icon.png",
     summary:
       "Operating as a solo placement for higher-complexity children who benefit from a dedicated, low-arousal environment. Holly Tree Cottage provides intensive, consistent support with a single-child focus.",
-    pills: ["East Kent", "1 bed", "Ages 8–12"],
+    pills: ["East Kent", "Home for 2 children", "Ages 8–12"],
     report: "/ofsted/holly-monitoring-report.pdf",
   },
 ];
@@ -68,7 +70,7 @@ const JOBS = [
   {
     tag: "Flexible",
     title: "Bank Children's Residential Support Worker",
-    location: "Sellindge, Kent",
+    location: "Kent",
     contract: "Bank / Zero-hours",
     pay: "£13.00 – £15.00 per hour",
     sleepIn: "£60 per sleep-in",
@@ -77,7 +79,7 @@ const JOBS = [
   {
     tag: "Full-time",
     title: "Residential Support Worker",
-    location: "Sellindge, Kent",
+    location: "Kent",
     contract: "Full-time",
     pay: "£30,500 – £36,500 per year",
     sleepIn: "£60 per sleep-in · avg 5–9/month",
@@ -86,7 +88,7 @@ const JOBS = [
   {
     tag: "Senior",
     title: "Senior Residential Support Worker",
-    location: "Sellindge, Kent",
+    location: "Kent",
     contract: "Full-time",
     pay: "£36,640 per year",
     sleepIn: "£60 per sleep-in · avg 9/month",
@@ -110,7 +112,7 @@ export default function HomeV2Page() {
 
   return (
     <div className={styles.page}>
-      <HomeV2Nav onReferral={() => setReferralOpen(true)} onOfsted={openIvyReport} />
+      <HomeV2Nav onReferral={() => setReferralOpen(true)} />
 
       {/* ── HERO ── */}
       <section className={styles.hero}>
@@ -135,6 +137,7 @@ export default function HomeV2Page() {
             </button>
             <Link href="/contact" className={styles.heroBtn}>Contact Us Now</Link>
           </div>
+          <a href="tel:01233427012" className={styles.heroPhone}>Call us on 01233 427012</a>
         </div>
       </section>
 

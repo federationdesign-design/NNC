@@ -9,33 +9,21 @@ const LINKS = [
   { href: "/homes", label: "Our Homes" },
   { href: "/about", label: "About" },
   { href: "/vacancies", label: "Vacancies" },
-  { href: "#ofsted", label: "Ofsted" },
   { href: "/contact", label: "Contact" },
 ];
 
 interface Props {
   onReferral: () => void;
-  onOfsted: () => void;
 }
 
-export default function HomeV2Nav({ onReferral, onOfsted }: Props) {
+export default function HomeV2Nav({ onReferral }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const renderLink = (l: (typeof LINKS)[number], cls: string) =>
-    l.href === "#ofsted" ? (
-      <button
-        key={l.href}
-        type="button"
-        className={cls}
-        onClick={() => { setMenuOpen(false); onOfsted(); }}
-      >
-        {l.label}
-      </button>
-    ) : (
-      <Link key={l.href} href={l.href} className={cls} onClick={() => setMenuOpen(false)}>
-        {l.label}
-      </Link>
-    );
+  const renderLink = (l: (typeof LINKS)[number], cls: string) => (
+    <Link key={l.href} href={l.href} className={cls} onClick={() => setMenuOpen(false)}>
+      {l.label}
+    </Link>
+  );
 
   return (
     <header className={styles.nav}>

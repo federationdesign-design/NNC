@@ -60,6 +60,18 @@
   max-width: 520px;
 }
 
+.heroPhone {
+  display: inline-block;
+  margin-top: 20px;
+  font-family: var(--font-jakarta);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+}
+
+.heroPhone:hover { text-decoration: underline; }
+
 .heroCtas {
   display: flex;
   flex-wrap: wrap;
@@ -141,6 +153,8 @@
 }
 
 .careText .careBold {
+  font-family: var(--font-mali), cursive;
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
   font-weight: 700;
   color: var(--color-ink);
   margin-bottom: 0;

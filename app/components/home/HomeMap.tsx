@@ -81,7 +81,7 @@ export default function HomeMap({ area }: Props) {
           .setLngLat([SELLINDGE.lng, SELLINDGE.lat])
           .setPopup(
             new mapboxgl.Popup({ offset: 30, closeButton: false })
-              .setHTML(`<div style="font-family:sans-serif;font-size:13px;font-weight:600;padding:4px 2px;color:#1a1a2e">Sellindge, East Kent</div>`)
+              .setHTML(`<div style="font-family:sans-serif;font-size:13px;font-weight:600;padding:4px 2px;color:#1a1a2e">East Kent</div>`)
           )
           .addTo(map);
 

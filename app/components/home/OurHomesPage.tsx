@@ -43,7 +43,7 @@ const HOMES: Home[] = [
     name: "Holly Tree Cottage",
     urn: "2827926",
     location: "East Kent",
-    beds: 1,
+    beds: 2,
     ageRange: "Ages 8–12",
     type: "Solo Home",
     status: "Open",
@@ -151,7 +151,7 @@ export default function OurHomesPage() {
               {/* Pills */}
               <div className={styles.pills}>
                 <span className={styles.pill}>{home.location}</span>
-                <span className={styles.pill}>{home.beds} bed{home.beds > 1 ? "s" : ""}</span>
+                <span className={styles.pill}>Home for {home.beds} children</span>
                 <span className={styles.pill}>{home.ageRange}</span>
               </div>
 

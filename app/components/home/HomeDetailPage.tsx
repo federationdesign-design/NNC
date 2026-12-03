@@ -23,6 +23,7 @@ interface HomeData {
   summary: string;
   description: string;
   image: string;
+  heroImage?: string;
   ofstedReportUrl: string | null;
   registrationCertUrl?: string | null;
   ofstedPageUrl?: string;
@@ -45,7 +46,7 @@ export default function HomeDetailPage({ home }: { home: HomeData }) {
         {/* Hero */}
         <div className={styles.hero}>
           <div className={styles.heroImg}>
-            <Image src={home.image} alt={home.name} fill style={{ objectFit: "cover" }} priority sizes="100vw" />
+            <Image src={home.heroImage ?? home.image} alt={home.name} fill style={{ objectFit: "cover" }} priority sizes="100vw" />
           </div>
           <div className={styles.heroContent}>
             <Link href="/homes" className={styles.backLink}>← Our homes</Link>

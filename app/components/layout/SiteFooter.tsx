@@ -27,10 +27,10 @@ export default function SiteFooter() {
         <div className={styles.brand}>
           <Link href="/" aria-label="Nurturing Nests home">
             <Image
-              src="/header-logo.svg"
+              src="/homev2/nn-white-logo.png"
               alt="Nurturing Nests"
-              width={120}
-              height={56}
+              width={326}
+              height={302}
               className={styles.logoImg}
             />
           </Link>

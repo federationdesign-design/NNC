@@ -5,6 +5,7 @@ import CookieBanner from './components/cookies/CookieBanner'
 import { BUSINESS } from '../lib/business'
 import './globals.css'
 import SiteFooter from "./components/layout/SiteFooter";
+import ReferralPopup from "./components/layout/ReferralPopup";
 
 const mali = Mali({
   subsets: ['latin'],
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <SiteFooter />
+          <ReferralPopup />
           <CookieBanner />
         </ConsentProvider>
       </body>

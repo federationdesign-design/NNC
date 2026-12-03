@@ -7,8 +7,8 @@ import styles from "./SiteNav.module.css";
 
 const LINKS = [
   { href: "/homes", label: "Our Homes" },
+  { href: "/about", label: "About" },
   { href: "/vacancies", label: "Vacancies" },
-  { href: "/Ivy%20Cottage%20CH%20Full%2010442530%20FINAL.pdf", label: "Ofsted", external: true },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -24,9 +24,7 @@ export default function SiteNav() {
 
         <nav className={styles.links} aria-label="Main navigation">
           {LINKS.map((l) => (
-            l.external
-              ? <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={styles.link}>{l.label}</a>
-              : <Link key={l.href} href={l.href} className={styles.link}>{l.label}</Link>
+            <Link key={l.href} href={l.href} className={styles.link}>{l.label}</Link>
           ))}
         </nav>
 
