@@ -17,7 +17,6 @@ const PARTNER_LOGOS = [
   { src: "/homev2/disability-confident.jpg", alt: "Disability Confident Committed", w: 160, h: 60 },
   { src: "/LW_Employer.png", alt: "Living Wage Employer", w: 90, h: 60 },
   { src: "/homev2/medway-council.png", alt: "Medway Council", w: 118, h: 60 },
-  { src: "/homev2/ico.png", alt: "Information Commissioner's Office", w: 105, h: 60 },
 ];
 
 const APPROACH = [

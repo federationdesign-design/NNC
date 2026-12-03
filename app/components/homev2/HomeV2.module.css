@@ -343,11 +343,11 @@
 }
 
 .teamName {
-  font-family: var(--font-mali), cursive;
+  font-family: var(--font-jakarta);
   font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.25;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   color: var(--color-ink);
   margin: 0 0 20px;
 }
