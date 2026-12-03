@@ -53,6 +53,13 @@ export default function SiteFooter() {
               height={52}
               style={{ objectFit: "contain", objectPosition: "left" }}
             />
+            <Image
+              src="/homev2/ico-white.png"
+              alt="Registered with the Information Commissioner's Office"
+              width={300}
+              height={171}
+              style={{ objectFit: "contain", objectPosition: "left", width: "auto", height: 52 }}
+            />
           </div>
         </div>
         <div className={styles.col}>

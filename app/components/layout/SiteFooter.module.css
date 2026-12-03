@@ -169,3 +169,7 @@
   flex-wrap: wrap;
 }
 .badges { display: flex; flex-direction: row; align-items: center; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
+.badges img { height: 44px !important; width: auto !important; }
+@media (min-width: 1024px) {
+  .badges { flex-wrap: nowrap; gap: 14px; }
+}

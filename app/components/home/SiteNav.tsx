@@ -29,6 +29,13 @@ export default function SiteNav() {
         </nav>
 
         <div className={styles.actions}>
+          <a href="tel:01233427012" className={styles.callBtn}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="6" y="2" width="12" height="20" rx="2.5" stroke="currentColor" strokeWidth="1.6" />
+              <path d="M10.5 18.5h3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
+            <span className={styles.callLabel}>Call Us:</span> <span className={styles.callNum}>01233 427012</span>
+          </a>
           <Link href="/" className={styles.referralBtn}>Make a referral</Link>
           <button className={styles.burger} onClick={() => setMenuOpen(!menuOpen)} aria-label="Menu">
             <span /><span /><span />

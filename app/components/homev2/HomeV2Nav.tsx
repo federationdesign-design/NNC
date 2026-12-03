@@ -52,7 +52,7 @@ export default function HomeV2Nav({ onReferral }: Props) {
               <rect x="6" y="2" width="12" height="20" rx="2.5" stroke="currentColor" strokeWidth="1.6" />
               <path d="M10.5 18.5h3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
             </svg>
-            Call Us
+            <span className={styles.callLabel}>Call Us:</span> <span className={styles.callNum}>01233 427012</span>
           </a>
           <button
             type="button"

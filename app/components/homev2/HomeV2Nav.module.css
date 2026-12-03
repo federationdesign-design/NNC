@@ -86,6 +86,14 @@
 
 .callBtn:hover { color: var(--color-brand); }
 
+@media (max-width: 1240px) {
+  .callLabel { display: none; }
+}
+
+@media (max-width: 420px) {
+  .callNum { display: none; }
+}
+
 .burger {
   display: none;
   flex-direction: column;

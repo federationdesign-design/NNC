@@ -65,6 +65,29 @@
 
 .referralBtn:hover { background: var(--color-brand-dark); }
 
+.callBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 12px;
+  font-family: var(--font-jakarta);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.callBtn:hover { color: var(--color-brand); }
+
+@media (max-width: 1240px) {
+  .callLabel { display: none; }
+}
+
+@media (max-width: 420px) {
+  .callNum { display: none; }
+}
+
 .burger {
   display: none;
   flex-direction: column;
