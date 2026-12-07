@@ -1,4 +1,16 @@
 import SiteNav from "../components/home/SiteNav";
-import VacanciesPage from "../components/home/VacanciesPage";
-export const metadata = { title: "Vacancies | Nurturing Nests Care" };
-export default function Page() { return <><SiteNav /><VacanciesPage /></>; }
+import CareersPage from "../components/careers/CareersPage";
+
+export const metadata = {
+  title: "Careers | Nurturing Nests Care",
+  description: "Work with us at Nurturing Nests Care. Current vacancies in our children's homes in Kent.",
+};
+
+export default function Page() {
+  return (
+    <>
+      <SiteNav />
+      <CareersPage />
+    </>
+  );
+}

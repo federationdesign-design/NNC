@@ -8,7 +8,7 @@ import styles from "./HomeV2Nav.module.css";
 const LINKS = [
   { href: "/homes", label: "Our Homes" },
   { href: "/about", label: "About" },
-  { href: "/vacancies", label: "Vacancies" },
+  { href: "/vacancies", label: "Careers" },
   { href: "/contact", label: "Contact" },
 ];
 
