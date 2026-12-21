@@ -266,6 +266,49 @@
   color: #2B9ED4;
 }
 
+/* ── ICON ACTIONS ── */
+.iconActions {
+  display: flex;
+  align-items: stretch;
+  margin-top: 12px;
+}
+
+.iconAction {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 8px clamp(14px, 2vw, 32px);
+  background: none;
+  border: none;
+  text-decoration: none;
+  color: #0a1628;
+  cursor: pointer;
+  transition: color 0.15s, transform 0.15s;
+}
+
+.iconAction:first-child { padding-left: 0; }
+
+.iconAction + .iconAction { border-left: 1.5px solid #0a1628; }
+
+.iconAction:hover { color: #2B9ED4; }
+.iconAction:hover .iconImg { transform: translateY(-2px); }
+
+.iconImg {
+  position: relative;
+  width: 44px;
+  height: 36px;
+  transition: transform 0.15s;
+}
+
+.iconLabel {
+  font-family: var(--font-mali), cursive;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
 /* ── RESPONSIVE ── */
 @media (max-width: 860px) {
   .card,
@@ -295,6 +338,11 @@
   .actions {
     align-items: stretch;
   }
+
+  .iconActions { justify-content: space-between; }
+  .iconAction { padding: 8px 10px; flex: 1; }
+  .iconAction:first-child { padding-left: 0; }
+  .iconLabel { font-size: 0.85rem; }
 
   .btnOutline,
   .btnPrimary,

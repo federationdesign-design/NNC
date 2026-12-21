@@ -20,6 +20,8 @@ interface Home {
   summary: string;
   roundal: string;
   icon: string;
+  ofstedReport: string;
+  brochure: string;
 }
 
 const HOMES: Home[] = [
@@ -37,6 +39,9 @@ const HOMES: Home[] = [
       "A warm, structured two-bed home supporting children with emotional, behavioural and relational needs in East Kent. Staffed 24/7 by a consistent team trained in therapeutic relational practice.",
     roundal: "/homes/ivy-roundal.jpg",
     icon: "/homes/ivy-icon.png",
+    ofstedReport: "/ofsted/ivy-inspection-report.pdf",
+    // Draft brochure: replace with the signed-off version before launch
+    brochure: "/brochures/ivy-cottage-brochure.pdf",
   },
   {
     slug: "holly-tree-cottage",
@@ -52,6 +57,9 @@ const HOMES: Home[] = [
       "Operating as a solo placement for higher-complexity children who benefit from a dedicated, low-arousal environment. Holly Tree Cottage provides intensive, consistent support with a single-child focus.",
     roundal: "/homes/holly-roundal.jpg",
     icon: "/homes/holly-icon.png",
+    ofstedReport: "/ofsted/holly-monitoring-report.pdf",
+    // Draft brochure: replace with the signed-off version before launch
+    brochure: "/brochures/holly-tree-cottage-brochure.pdf",
   },
 ];
 
@@ -72,7 +80,7 @@ const PILLARS = [
 
 export default function OurHomesPage() {
   const [statementOpen, setStatementOpen] = useState(false);
-  const [ofstedOpen, setOfstedOpen] = useState(false);
+  const [ofstedUrl, setOfstedUrl] = useState<string | null>(null);
   const [activeHome, setActiveHome] = useState<string | null>(null);
 
   return (
@@ -156,22 +164,35 @@ export default function OurHomesPage() {
               </div>
 
               {/* Buttons */}
-              <div className={styles.actions}>
-                <Link href={`/homes/${home.slug}`} className={styles.btnOutline}>
-                  View home →
+              <div className={styles.iconActions}>
+                <Link href={`/homes/${home.slug}`} className={styles.iconAction}>
+                  <span className={styles.iconImg}>
+                    <Image src="/homes/buttons/icon-home.png" alt="" fill sizes="48px" style={{ objectFit: "contain" }} />
+                  </span>
+                  <span className={styles.iconLabel}>View<br />Home</span>
                 </Link>
                 <button
-                  className={styles.btnPrimary}
+                  type="button"
+                  className={styles.iconAction}
                   onClick={() => { setActiveHome(home.slug); setStatementOpen(true); }}
                 >
-                  Request Statement of Purpose
+                  <span className={styles.iconImg}>
+                    <Image src="/homes/buttons/icon-sop.png" alt="" fill sizes="48px" style={{ objectFit: "contain" }} />
+                  </span>
+                  <span className={styles.iconLabel}>Statement<br />of Purpose</span>
                 </button>
-                <button
-                  className={styles.btnGhost}
-                  onClick={() => setOfstedOpen(true)}
-                >
-                  View Ofsted report →
+                <button type="button" className={styles.iconAction} onClick={() => setOfstedUrl(home.ofstedReport)}>
+                  <span className={styles.iconImg}>
+                    <Image src="/ofsted.png" alt="" fill sizes="48px" style={{ objectFit: "contain" }} />
+                  </span>
+                  <span className={styles.iconLabel}>Ofsted<br />report</span>
                 </button>
+                <a href={home.brochure} className={styles.iconAction} target="_blank" rel="noopener noreferrer" download>
+                  <span className={styles.iconImg}>
+                    <Image src="/homes/buttons/icon-brochure.png" alt="" fill sizes="48px" style={{ objectFit: "contain" }} />
+                  </span>
+                  <span className={styles.iconLabel}>Download<br />brochure</span>
+                </a>
               </div>
             </div>
           </article>
@@ -183,7 +204,7 @@ export default function OurHomesPage() {
         homeName={HOMES.find(h => h.slug === activeHome)?.name ?? ""}
         onClose={() => { setStatementOpen(false); setActiveHome(null); }}
       />
-      <OfstedModal open={ofstedOpen} onClose={() => setOfstedOpen(false)} />
+      <OfstedModal open={ofstedUrl !== null} onClose={() => setOfstedUrl(null)} pdfUrl={ofstedUrl ?? undefined} />
     </main>
   );
 }
