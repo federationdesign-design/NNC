@@ -63,46 +63,36 @@
   line-height: 1.55;
 }
 
-/* ── BLUE FLASH BAR ── */
+/* ── PALE-BLUE STRIP ── */
 .flash {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  background: #2B9ED4;
-  padding: 28px clamp(24px, 5vw, 80px);
-  gap: 1px;
+  gap: clamp(16px, 3vw, 40px);
+  background: #e6f4fb;
+  padding: 22px clamp(24px, 5vw, 80px);
 }
 
 .flashCol {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
-  padding: 8px 16px;
-  gap: 6px;
+  gap: 14px;
 }
 
-.flashCol + .flashCol {
-  border-left: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-.flashLabel {
-  font-family: var(--font-jakarta), system-ui, sans-serif;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #fff;
-  margin: 0;
+.flashIcon {
+  flex-shrink: 0;
+  color: #0a1628;
+  display: flex;
 }
 
 .flashText {
   font-family: var(--font-jakarta), system-ui, sans-serif;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
-  margin: 0;
+  font-size: 0.92rem;
   line-height: 1.4;
+  color: #0a1628;
+  margin: 0;
 }
+
+.flashText strong { font-weight: 700; }
 
 /* ── HOME CARDS LIST ── */
 .list {
@@ -327,12 +317,7 @@
 
   .flash {
     grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .flashCol + .flashCol {
-    border-left: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    gap: 16px;
   }
 
   .actions {
@@ -341,7 +326,7 @@
 
   .iconActions { justify-content: space-between; }
   .iconAction { padding: 8px 10px; flex: 1; }
-  .iconAction:first-child { padding-left: 0; }
+  .iconAction:first-child { padding-left: 0; flex: 1.6; }
   .iconLabel { font-size: 0.85rem; }
 
   .btnOutline,

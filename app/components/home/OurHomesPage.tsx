@@ -21,6 +21,7 @@ interface Home {
   roundal: string;
   icon: string;
   ofstedReport: string;
+  ofstedGood: boolean;
   brochure: string;
 }
 
@@ -40,6 +41,7 @@ const HOMES: Home[] = [
     roundal: "/homes/ivy-roundal.jpg",
     icon: "/homes/ivy-icon.png",
     ofstedReport: "/ofsted/ivy-inspection-report.pdf",
+    ofstedGood: true,
     // Draft brochure: replace with the signed-off version before launch
     brochure: "/brochures/ivy-cottage-brochure.pdf",
   },
@@ -58,6 +60,7 @@ const HOMES: Home[] = [
     roundal: "/homes/holly-roundal.jpg",
     icon: "/homes/holly-icon.png",
     ofstedReport: "/ofsted/holly-monitoring-report.pdf",
+    ofstedGood: false,
     // Draft brochure: replace with the signed-off version before launch
     brochure: "/brochures/holly-tree-cottage-brochure.pdf",
   },
@@ -65,18 +68,53 @@ const HOMES: Home[] = [
 
 const PILLARS = [
   {
-    label: "RELATIONAL",
-    text: "Small homes. Known children. Present adults.",
+    icon: "listen",
+    title: "Adults who get to know you.",
+    text: "We listen and take time to learn what matters to you.",
   },
   {
-    label: "DEVELOPMENTAL",
-    text: "The right environment at the right time.",
+    icon: "grow",
+    title: "Room to grow.",
+    text: "We help you follow your interests and try new things at your own pace.",
   },
   {
-    label: "CONNECTED",
-    text: "Individual homes held within a wider community.",
+    icon: "connect",
+    title: "Staying connected.",
+    text: "We help you stay in touch with the people who matter to you.",
   },
 ];
+
+// Simple line illustrations for the pale-blue strip
+function PillarIcon({ name }: { name: string }) {
+  const common = { width: 48, height: 48, viewBox: "0 0 48 48", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+  if (name === "listen") {
+    return (
+      <svg {...common}>
+        <path d="M8 12a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H22l-8 7v-7h-2a4 4 0 0 1-4-4z" />
+        <path d="M24 25s-6-3.6-6-7.6A3.2 3.2 0 0 1 24 16a3.2 3.2 0 0 1 6 1.4c0 4-6 7.6-6 7.6z" />
+      </svg>
+    );
+  }
+  if (name === "grow") {
+    return (
+      <svg {...common}>
+        <path d="M24 42V22" />
+        <path d="M24 26c0-7 5-11 13-11 0 8-5 11-13 11z" />
+        <path d="M24 22c0-6-4-10-11-10 0 7 4 10 11 10z" />
+        <path d="M14 42h20" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...common}>
+      <circle cx="15" cy="15" r="5" />
+      <circle cx="33" cy="15" r="5" />
+      <path d="M6 36c0-6 4-10 9-10s9 4 9 10" />
+      <path d="M24 36c0-6 4-10 9-10s9 4 9 10" />
+      <path d="M20 22c2.5 2 5.5 2 8 0" />
+    </svg>
+  );
+}
 
 export default function OurHomesPage() {
   const [statementOpen, setStatementOpen] = useState(false);
@@ -89,22 +127,21 @@ export default function OurHomesPage() {
       {/* ── HERO ── */}
       <div className={styles.hero}>
         <Image
-          src="/homes/homes-hero-img.jpg"
+          src="/homes/homes-hero-games.jpg"
           alt=""
           fill
           priority
           sizes="100vw"
-          style={{ objectFit: "cover", objectPosition: "center" }}
+          style={{ objectFit: "cover", objectPosition: "center 35%" }}
         />
         <div className={styles.heroGradient} />
         <div className={styles.heroContent}>
           <p className={styles.eyebrow}>Our Homes</p>
-          <h1 className={styles.heading}>Specialist residential care in Kent</h1>
+          <h1 className={styles.heading}>Our children&rsquo;s homes near Ashford</h1>
           <p className={styles.sub}>
-            Small, structured homes providing therapeutic residential care for children
-            with emotional, behavioural and relational needs. All homes are Ofsted
-            registered and inspected. To make a referral or request a Statement of
-            Purpose, contact us directly.
+            Nurturing Nests Care has two Ofsted-registered children&rsquo;s homes near Ashford,
+            Kent. Explore Ivy Cottage and Holly Tree Cottage to see the homes, find out who
+            each home supports and get a feel for everyday life.
           </p>
         </div>
       </div>
@@ -112,9 +149,11 @@ export default function OurHomesPage() {
       {/* ── BLUE FLASH ── */}
       <div className={styles.flash}>
         {PILLARS.map((p) => (
-          <div key={p.label} className={styles.flashCol}>
-            <p className={styles.flashLabel}>{p.label}</p>
-            <p className={styles.flashText}>{p.text}</p>
+          <div key={p.title} className={styles.flashCol}>
+            <span className={styles.flashIcon}><PillarIcon name={p.icon} /></span>
+            <p className={styles.flashText}>
+              <strong>{p.title}</strong> {p.text}
+            </p>
           </div>
         ))}
       </div>
@@ -148,9 +187,11 @@ export default function OurHomesPage() {
                 <div className={styles.homeIcon}>
                   <Image src={home.icon} alt={`${home.name} icon`} fill sizes="52px" style={{ objectFit: "contain" }} />
                 </div>
-                <div className={styles.ofstedBadge}>
-                  <Image src="/ofsted.png" alt="Ofsted Good Provider" fill sizes="52px" style={{ objectFit: "contain" }} />
-                </div>
+                {home.ofstedGood && (
+                  <div className={styles.ofstedBadge}>
+                    <Image src="/ofsted.png" alt="Ofsted Good Provider" fill sizes="52px" style={{ objectFit: "contain" }} />
+                  </div>
+                )}
               </div>
 
               <h2 className={styles.title}>{home.name}</h2>
@@ -169,7 +210,7 @@ export default function OurHomesPage() {
                   <span className={styles.iconImg}>
                     <Image src="/homes/buttons/icon-home.png" alt="" fill sizes="48px" style={{ objectFit: "contain" }} />
                   </span>
-                  <span className={styles.iconLabel}>View<br />Home</span>
+                  <span className={styles.iconLabel}>Explore<br />{home.name}</span>
                 </Link>
                 <button
                   type="button"
@@ -183,7 +224,7 @@ export default function OurHomesPage() {
                 </button>
                 <button type="button" className={styles.iconAction} onClick={() => setOfstedUrl(home.ofstedReport)}>
                   <span className={styles.iconImg}>
-                    <Image src="/ofsted.png" alt="" fill sizes="48px" style={{ objectFit: "contain" }} />
+                    <Image src={home.ofstedGood ? "/ofsted.png" : "/homev2/ofsted-blue.jpg"} alt="" fill sizes="48px" style={{ objectFit: "contain" }} />
                   </span>
                   <span className={styles.iconLabel}>Ofsted<br />report</span>
                 </button>
