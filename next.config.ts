@@ -21,18 +21,6 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
-      // Branded video tour links for email signatures (temporary, so the target can change)
-      {
-        source: '/tours/holly-tree-cottage',
-        destination: 'https://drive.google.com/file/d/16jJffxqjrOo7Fvjj20TaRZfJjnG3rcWm/view',
-        permanent: false,
-      },
-      {
-        source: '/tours/ivy-cottage',
-        destination: 'https://drive.google.com/file/d/13m2amG8NuagzS5IpPTnZEEYGmOxGmq5p/view',
-        permanent: false,
-      },
-
       // ------------------------------------
       // URL MAP - populate before launch
       // Map every existing myadaptability.co.uk URL to its new equivalent.
